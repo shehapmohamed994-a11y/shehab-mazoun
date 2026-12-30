@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>تحدي بيت المودة</title>
+  <meta name="description" content="لعبة أسئلة عربية سريعة عن الاحترام المتبادل بين الزوجين. تختار رد فعلك في مواقف يومية وتحصل على نتيجة تشاركها.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230f6b52'/%3E%3Ctext x='24' y='31' text-anchor='middle' font-size='25' fill='white'%3E♥%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #eef5f0;
+      --card: #fff;
+      --ink: #10342a;
+      --g: #0f6b52;
+      --gold: #b9771b;
+      --on: #fff;
+      box-sizing: border-box;
+      padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0c1f19;
+        --card: #143027;
+        --ink: #e8f3ec;
+        --g: #5cc7a4;
+        --gold: #f0b454;
+        --on: #06231a;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0c1f19;
+      --card: #143027;
+      --ink: #e8f3ec;
+      --g: #5cc7a4;
+      --gold: #f0b454;
+      --on: #06231a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 500 17px/1.8 Cairo, Tahoma, sans-serif;
+    }
+    main {
+      max-width: 460px;
+      margin: auto;
+      padding: 24px 18px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2rem;
+      margin: 8px 0;
+      color: var(--g);
+    }
+    h2 { font-size: 1.25rem; }
+    button, a.b {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid var(--g);
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .p {
+      background: var(--g);
+      color: var(--on);
+      font-weight: 800;
+    }
+    button.ok {
+      border-color: var(--g);
+      background: var(--g);
+      color: var(--on);
+    }
+    button.no { border-color: var(--gold); }
+    #h {
+      font-size: 1.2rem;
+      overflow-wrap: anywhere;
+      color: var(--gold);
+      min-height: 3.6rem;
+    }
+    small { display: block; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <main id="m"></main>
+  <script>
+    var LINK = "https://shehapmohamed994-a11y.github.io/shehab-mazoun/game.html";
+    var Q = [
+      ["رجع البيت متضايق ورد عليك بعصبية. تعمل إيه؟", ["أرد بنفس الطريقة", "أستنى يهدى وأتكلم معاه", "أتصل بأهلي أشتكي"], 1, "الهدوء الأول، والعتاب بعدين."],
+      ["اختلفتوا قدام الأولاد. الأفضل؟", ["نأجل الكلام لما نكون لوحدنا", "نخلي الأولاد يحكموا", "نعلّي صوتنا عشان نتسمع"], 0, "الأولاد بيتعلموا الاحترام منكم."],
+      ["غلطت في حق شريكك. إيه اللي يبني البيت؟", ["أعمل نفسي ناسي", "أفكره بغلطاته", "أقول: أنا آسف، حقك عليا"], 2, "الاعتذار قوة مش ضعف."],
+      ["شريكك تعب طول اليوم. تقول إيه؟", ["ده واجبك", "تسلم إيدك، تعبتك معايا", "ولا حاجة"], 1, "الكلمة الطيبة صدقة."],
+      ["حصلت مشكلة خاصة بينكم. تعمل إيه؟", ["أنشرها على فيسبوك", "أحكيها لكل الأصحاب", "نحلها بينا، ولو احتجنا نستشير حكيم أمين"], 2, "أسرار البيت أمانة."],
+      ["في وسط الخناقة جت كلمة الطلاق على لسانك.", ["أسكت وأسيب المكان لحد ما أهدى", "أقولها عشان أخوّفه", "أهدد بيها كل مرة"], 0, "الطلاق مش سلاح في الخناق."],
+      ["الخلاف طوّل ومش عارفين تحلوه.", ["نقطع الكلام شهور", "نلجأ لحكم من أهله وحكم من أهلها", "كل واحد يعند"], 1, "الإصلاح بالحكمين توجيه قرآني."],
+      ["المصروف مش مكفي.", ["نعمل ميزانية سوا", "كل واحد يلوم التاني", "أستلف من غير ما أقول"], 0, "الصراحة في الفلوس بتمنع مشاكل كتير."],
+      ["أهلك اتدخلوا في قرار يخص بيتكم.", ["أنفذ كلامهم فوراً", "أشكرهم والقرار نتفق عليه سوا", "أقاطعهم"], 1, "بر الأهل لا يلغي خصوصية البيت."],
+      ["شكيت في شريكك.", ["أفتش موبايله في السر", "أتهمه قدام الناس", "أسأله بهدوء وصراحة"], 2, "التجسس بيهد الثقة."],
+      ["قعدتكم بقت كلها موبايلات.", ["نحدد وقت من غير موبايل", "أنا كمان أنشغل", "أرمي موبايله"], 0, "الاهتمام محتاج وقت."],
+      ["حد قارن بيتكم بصور الناس على السوشيال.", ["أطلب نعيش زيهم", "أفتكر إن الصور مش كل الحقيقة", "أعاير شريكي"], 1, "المقارنة بتسرق الرضا."],
+      ["شغل البيت كله على واحد.", ["ده الطبيعي", "يستحمل وهو ساكت", "نقسمه ونساعد بعض"], 2, "المشاركة مودة."],
+      ["اختلفتوا على تربية العيال.", ["نتفق بعيد عنهم", "أكسر كلام شريكي قدامهم", "أسيب له المسؤولية كلها"], 0, "الأولاد محتاجين موقف واحد."],
+      ["شغل الزوجة بقى سبب خلاف.", ["قرار بالإجبار", "نتفق على نظام يراعي البيت والطرفين", "نتخانق كل يوم"], 1, "الاتفاق الواضح من البداية أفضل."],
+      ["واحد فيكم حاسس بإهمال عاطفي.", ["يدور على الاهتمام برة", "يسكت ويتباعد", "يصارح شريكه بلطف"], 2, "المصارحة بدري بتحمي البيت."],
+      ["فيه مشكلة في العلاقة الخاصة.", ["نتكلم بصراحة ونستشير طبيب", "أسخر من شريكي", "أحكي للأصحاب"], 0, "دي مشكلة ليها حلول ومتخصصين."],
+      ["الإنجاب اتأخر.", ["ألوم شريكي", "نكشف إحنا الاتنين وندعم بعض", "نسمع كلام الناس"], 1, "الرزق بيد الله والدعم واجب."],
+      ["اكتشفت إن شريكك كدب عليك.", ["أكدب عليه زيه", "أفضحه", "أواجهه بهدوء ونتفق على الصراحة"], 2, "الثقة بترجع بالأفعال."],
+      ["رسايل عاطفية من شخص تاني.", ["أقفل الباب من أوله", "أرد من باب التسلية", "أخبي وأكمل"], 0, "الخيانة بتبدأ بخطوة صغيرة."],
+      ["شريكك وقع في إدمان.", ["أعايره", "أحمي نفسي والأولاد ونطلب علاج متخصص", "أخبي وأسكت"], 1, "الإدمان محتاج علاج مش سكوت."],
+      ["حصل ضرب أو إهانة شديدة.", ["أستحمل عشان الشكل", "أرد بالضرب", "أأمّن نفسي وأطلب المساعدة"], 2, "العنف غير مقبول."],
+      ["الروتين والملل دخلوا البيت.", ["نعمل حاجة جديدة سوا", "كل واحد في حاله", "ألمّح بالطلاق"], 0, "المودة بتتجدد بالاهتمام."],
+      ["واحد فيكم بخيل على البيت.", ["آخد من وراه", "نتكلم ونحدد الاحتياجات", "أشهّر بيه"], 1, "النفقة بالمعروف حق."],
+      ["قبل الجواز أو بعده طلعت توقعاتكم مختلفة.", ["أغيره بالعافية", "أندم وأسكت", "نتكلم ونتنازل من الطرفين"], 2, "مفيش حد كامل."]
+    ];
+    var i = 0, s = 0;
+    var m = document.getElementById("m");
+
+    function el(tag, text, cls) {
+      var e = document.createElement(tag);
+      e.textContent = text;
+      if (cls) e.className = cls;
+      m.appendChild(e);
+      return e;
+    }
+
+    function start() {
+      m.innerHTML = "";
+      i = 0;
+      s = 0;
+      el("h1", "تحدي بيت المودة");
+      el("p", "25 موقف من كل بيت. اختار تصرفك، وابعت التحدي لشريك حياتك وشوفوا مين نتيجته أعلى.");
+      el("button", "ابدأ التحدي", "p").onclick = show;
+    }
+
+    function show() {
+      m.innerHTML = "";
+      var q = Q[i];
+      var hearts = el("div", "♥".repeat(s), "");
+      hearts.id = "h";
+      el("p", "الموقف " + (i + 1) + " من " + Q.length);
+      el("h2", q[0]);
+
+      var buttons = q[1].map(function (option, k) {
+        var button = el("button", option);
+        button.onclick = function () {
+          buttons.forEach(function (item) { item.disabled = true; });
+          buttons[q[2]].className = "ok";
+          if (k === q[2]) {
+            s++;
+            hearts.textContent = "♥".repeat(s);
+          } else {
+            button.className = "no";
+          }
+          el("p", (k === q[2] ? "أحسنت. " : "فكر فيها تاني. ") + q[3]);
+          el("button", i < Q.length - 1 ? "الموقف اللي بعده" : "اعرف نتيجتك", "p").onclick = function () {
+            i++;
+            if (i < Q.length) show();
+            else end();
+          };
+        };
+        return button;
+      });
+    }
+
+    function end() {
+      m.innerHTML = "";
+      var title = s >= 21 ? "سكن ومودة" : s >= 14 ? "بيت طيب ومحتاج اهتمام" : "ابدأوا صفحة جديدة";
+      el("h1", s + " من " + Q.length);
+      el("h2", title);
+      el("p", "﴿وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾");
+      var message = "أنا جبت " + s + " من " + Q.length + " في تحدي بيت المودة ♥ تقدر تكسرني؟ " + LINK;
+      var whatsapp = el("a", "ابعت التحدي على واتساب", "b p");
+      whatsapp.href = "https://wa.me/?text=" + encodeURIComponent(message);
+      whatsapp.target = "_blank";
+      whatsapp.rel = "noopener";
+      var copy = el("button", "انسخ رسالة التحدي");
+      copy.onclick = function () {
+        navigator.clipboard.writeText(message).then(function () {
+          copy.textContent = "اتنسخت";
+        }, function () {
+          copy.textContent = message;
+        });
+      };
+      el("button", "العب تاني").onclick = start;
+      el("small", "لو في البيت عنف أو أذى، سلامتك أولاً واطلب المساعدة فوراً.");
+      el("small", "مكتب الأستاذ شهاب محمد الشيمي، مأذون شرعي ومحامي: 01222432275");
+      el("small", "© 2026 شهاب محمد الشيمي. جميع الحقوق محفوظة.");
+    }
+
+    start();
+  </script>
+</body>
+</html>
