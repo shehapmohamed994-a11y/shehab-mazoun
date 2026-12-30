@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shehapmohamed994-a11y.github.io/shehab-mazoun/sitemap.xml
